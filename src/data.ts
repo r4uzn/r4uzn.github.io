@@ -28,18 +28,6 @@ export const profile = {
 
 export const homeItems: HomeItem[] = [
   {
-    label: 'Activity',
-    title: 'Activity',
-    meta: 'Education / Study / Service',
-    details: [
-      '정보보호영재교육원(공주대학교) 5기',
-      '육군 정보보호병, 사이버방호실 복무',
-      'WhiteHat School 3rd Cohort',
-      'K-Shield Jr 16th Cohort - 모의해킹 및 취약점 진단',
-      'ION Study Crew - LLM 취약점 분석 및 최신 공격 기법 연구'
-    ]
-  },
-  {
     label: 'Project',
     title: 'Project',
     meta: 'Research / Development',
@@ -69,6 +57,18 @@ export const homeItems: HomeItem[] = [
         stack: 'YOLO / RTSP / Computer Vision',
         result: 'Real-time CCTV detection pipeline'
       }
+    ]
+  },
+  {
+    label: 'Activity',
+    title: 'Activity',
+    meta: 'Education / Study / Service',
+    details: [
+      '정보보호영재교육원(공주대학교) 5기',
+      '육군 정보보호병, 사이버방호실 복무',
+      'WhiteHat School 3rd Cohort',
+      'K-Shield Jr 16th Cohort - 모의해킹 및 취약점 진단',
+      'ION Study Crew - LLM 취약점 분석 및 최신 공격 기법 연구'
     ]
   },
   {

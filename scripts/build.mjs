@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -12,6 +12,7 @@ const distAssets = join(dist, 'assets');
 const rootAssets = join(root, 'assets');
 const distPosts = join(dist, 'posts');
 const rootPosts = join(root, 'posts');
+const publicAssets = join(root, 'public', 'assets');
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, 'assets'), { recursive: true });
@@ -28,7 +29,7 @@ const postsDir = join(root, '_posts');
 if (existsSync(postsDir)) {
   for (const file of readdirSync(postsDir)) {
     if (file.endsWith('.md')) {
-      cpSync(join(postsDir, file), join(dist, 'posts', file));
+      copyFileSync(join(postsDir, file), join(dist, 'posts', file));
     }
   }
 }
@@ -48,8 +49,12 @@ for (const file of ['data.js', 'main.js', 'posts.generated.js', 'styles.css']) {
   cpSync(join(distAssets, file), join(rootAssets, file));
 }
 
+if (existsSync(publicAssets)) {
+  cpSync(publicAssets, rootAssets, { recursive: true });
+}
+
 mkdirSync(rootPosts, { recursive: true });
 
 for (const file of readdirSync(distPosts)) {
-  cpSync(join(distPosts, file), join(rootPosts, file));
+  copyFileSync(join(distPosts, file), join(rootPosts, file));
 }

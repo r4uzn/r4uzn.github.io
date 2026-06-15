@@ -81,7 +81,7 @@ pyinstxtractor를 통해  .pyc 파일들을 추출할 수 있다.
 
  
 
-![Image](/assets/img/hacktheon2025/image15png)
+![Image](/assets/img/hacktheon2025/image15.png)
 
 uncompyle6를 통해 해당 파일을 디컴파일 시도했지만, infect.pyc는 python 3.12 버전으로 생성된 파일이었고 지원되지 않는 버전이었다.
 

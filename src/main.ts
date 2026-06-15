@@ -395,6 +395,26 @@ function renderMarkdown(markdown: string): string {
   return chunks.join('');
 }
 
+function initImageFallbacks(container: HTMLElement): void {
+  const images = [...container.querySelectorAll<HTMLImageElement>('img')];
+
+  for (const image of images) {
+    image.addEventListener(
+      'error',
+      () => {
+        const link = document.createElement('a');
+        link.className = 'image-fallback';
+        link.href = image.src;
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        link.textContent = `Image unavailable: ${image.alt || image.src}`;
+        image.replaceWith(link);
+      },
+      { once: true }
+    );
+  }
+}
+
 function initImageLightbox(container: HTMLElement): () => void {
   const overlay = document.createElement('button');
   overlay.className = 'image-lightbox';
@@ -490,12 +510,13 @@ async function renderPost(slug: string): Promise<void> {
   }
 
   try {
-    const response = await fetch(`./posts/${encodeURIComponent(post.file)}`);
+    const response = await fetch(`./posts/${encodeURIComponent(post.file)}?v=${encodeURIComponent(post.slug)}`);
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
     const markdown = await response.text();
     target.innerHTML = renderMarkdown(markdown);
+    initImageFallbacks(target);
     teardownLightbox();
     teardownLightbox = initImageLightbox(target);
   } catch (error) {

@@ -64,7 +64,7 @@ export const homeItems: HomeItem[] = [
     title: 'Activity',
     meta: 'Education / Study / Service',
     details: [
-      '정보보호영재교육원(공주대학교) 5기',
+      '공주대학교 정보보호영재교육원 고등부 5기',
       '육군 정보보호병, 사이버방호실 복무',
       'WhiteHat School 3rd Cohort',
       'K-Shield Jr 16th Cohort - 모의해킹 및 취약점 진단',

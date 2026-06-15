@@ -1,4 +1,5 @@
 ---
+category: CTF
 tags: [ctf, write-up, pwn, system]		
 ---
 ![image.png](/assets/img/greyctf2025/image1.png)

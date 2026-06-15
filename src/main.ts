@@ -38,6 +38,24 @@ function tagList(tags: string[]): string {
   return tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('');
 }
 
+function projectList(projects: NonNullable<(typeof homeItems)[number]['projects']>): string {
+  return `
+    <ul class="project-list">
+      ${projects
+        .map(
+          (project) => `
+            <li class="project-card">
+              <strong class="project-card-title">${escapeHtml(project.name)}</strong>
+              <span class="project-card-stack">${escapeHtml(project.stack)}</span>
+              ${project.result ? `<em class="project-card-result">${escapeHtml(project.result)}</em>` : ''}
+            </li>
+          `
+        )
+        .join('')}
+    </ul>
+  `;
+}
+
 function highlightedHeadline(value: string): string {
   return escapeHtml(value)
     .replace('Jeroscope', '<span class="team-name team-name--research">Jeroscope</span>')
@@ -143,6 +161,7 @@ function renderHome(): string {
                 </div>
                 <h2>${escapeHtml(item.title)}</h2>
                 ${item.body ? `<p>${escapeHtml(item.body)}</p>` : ''}
+                ${item.projects?.length ? projectList(item.projects) : ''}
                 ${
                   item.details
                     ? `<ul class="resume-detail-list">${item.details
@@ -281,8 +300,18 @@ function renderInlineMarkdown(value: string): string {
   return html;
 }
 
+function stripFrontMatter(markdown: string): string {
+  const normalized = markdown.replace(/\r\n/g, '\n');
+  if (!normalized.startsWith('---\n')) {
+    return normalized;
+  }
+
+  const end = normalized.indexOf('\n---', 4);
+  return end === -1 ? normalized : normalized.slice(end + 4).trimStart();
+}
+
 function renderMarkdown(markdown: string): string {
-  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+  const lines = stripFrontMatter(markdown).split('\n');
   const chunks: string[] = [];
   let code: string[] = [];
   let codeLang = '';

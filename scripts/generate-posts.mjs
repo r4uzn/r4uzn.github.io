@@ -23,22 +23,24 @@ function slugify(title) {
 
 function splitFrontMatter(markdown) {
   if (!markdown.startsWith('---')) {
-    return { body: markdown, tags: [] };
+    return { body: markdown, tags: [], category: '' };
   }
 
   const end = markdown.indexOf('\n---', 3);
   if (end === -1) {
-    return { body: markdown, tags: [] };
+    return { body: markdown, tags: [], category: '' };
   }
 
   const frontMatter = markdown.slice(3, end);
   const body = markdown.slice(end + 4).trimStart();
+  const categoryLine = frontMatter.match(/category:\s*([^\n]+)/i);
   const tagLine = frontMatter.match(/tags:\s*\[([^\]]+)]/i);
+  const category = categoryLine ? categoryLine[1].trim() : '';
   const tags = tagLine
     ? tagLine[1].split(',').map((tag) => tag.trim()).filter(Boolean)
     : [];
 
-  return { body, tags };
+  return { body, tags, category };
 }
 
 function normalizeTag(tag) {
@@ -130,14 +132,14 @@ const posts = files
     const date = file.slice(0, 10);
     const title = titleFromFile(file);
     const raw = readFileSync(join(postsDir, file), 'utf8');
-    const { body, tags: frontMatterTags } = splitFrontMatter(raw);
+    const { body, tags: frontMatterTags, category: frontMatterCategory } = splitFrontMatter(raw);
     const tags = [
       ...new Set([
         ...frontMatterTags.map(normalizeTag),
         ...tagsForTitle(title)
       ])
     ];
-    const category = categoryForTitle(title, tags);
+    const category = frontMatterCategory ? normalizeTag(frontMatterCategory) : categoryForTitle(title, tags);
 
     return {
       slug: uniqueSlug(slugify(title), usedSlugs),

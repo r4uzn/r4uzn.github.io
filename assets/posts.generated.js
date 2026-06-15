@@ -59,7 +59,7 @@ export const posts = [
         "slug": "greyctf-2025-writeup",
         "title": "greyCTF 2025 Writeup",
         "date": "2025-06-04",
-        "category": "Pwn",
+        "category": "CTF",
         "tags": [
             "CTF",
             "Write-up",
@@ -85,7 +85,7 @@ export const posts = [
         "slug": "byuctf-2025-writeup",
         "title": "BYUCTF 2025 Writeup",
         "date": "2025-05-21",
-        "category": "Pwn",
+        "category": "CTF",
         "tags": [
             "CTF",
             "Write-up",

@@ -5,6 +5,11 @@ export type HomeItem = {
   meta: string;
   tags?: string[];
   details?: string[];
+  projects?: {
+    name: string;
+    stack: string;
+    result?: string;
+  }[];
 };
 
 export const profile = {
@@ -23,34 +28,48 @@ export const profile = {
 
 export const homeItems: HomeItem[] = [
   {
-    label: 'Project',
-    title: 'UnrealEngine Fuzzing',
-    meta: 'AFL++ / LibFuzzer',
-    tags: ['AFL++', 'LibFuzzer']
+    label: 'Activity',
+    title: 'Activity',
+    meta: 'Education / Study / Service',
+    details: [
+      'Kongju National University Information Security Gifted Education Center 5th Cohort',
+      '육군 정보보호병, 사이버방호실 복무',
+      'WhiteHat School 3rd Cohort',
+      'K-Shield Jr 16th Cohort - 모의해킹 및 취약점 진단',
+      'ION Study Crew - LLM 취약점 분석 및 최신 공격 기법 연구'
+    ]
   },
   {
     label: 'Project',
-    title: 'GodotEngine Fuzzing',
-    meta: 'Windbg / AFL++ / WinAFL',
-    tags: ['Windbg', 'AFL++', 'WinAFL']
-  },
-  {
-    label: 'Project',
-    title: 'IoT Firmware, App Vulnerability Analysis',
-    meta: 'Firmware / App',
-    tags: ['Firmware', 'App']
-  },
-  {
-    label: 'Project',
-    title: 'HWP Viewer Analysis',
-    meta: 'Windbg / IDA',
-    tags: ['Windbg', 'IDA', 'HWP']
-  },
-  {
-    label: 'Project',
-    title: 'Risky Behavior Detection CCTV',
-    meta: 'Computer Vision / YOLO / RTSP / CCTV',
-    tags: ['Computer Vision', 'YOLO', 'RTSP', 'Detection', 'CCTV']
+    title: 'Project',
+    meta: 'Research / Development',
+    projects: [
+      {
+        name: 'UnrealEngine Fuzzing',
+        stack: 'AFL++ / ASan / WinDbg',
+        result: 'Engine parser fuzzing and crash reporting'
+      },
+      {
+        name: 'GodotEngine Fuzzing',
+        stack: 'AFL++ / WinAFL / WinDbg',
+        result: 'Engine parser fuzzing and crash reporting'
+      },
+      {
+        name: 'IoT Firmware, App Vulnerability Analysis',
+        stack: 'Firmware / Android / Network',
+        result: 'Firmware and companion app analysis with CVE assignment'
+      },
+      {
+        name: 'HWP Viewer Analysis',
+        stack: 'WinDbg / IDA',
+        result: 'Document viewer reverse engineering'
+      },
+      {
+        name: 'Risky Behavior Detection CCTV',
+        stack: 'YOLO / RTSP / Computer Vision',
+        result: 'Real-time CCTV detection pipeline'
+      }
+    ]
   },
   {
     label: 'CTF',

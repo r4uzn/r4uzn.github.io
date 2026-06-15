@@ -308,6 +308,53 @@ h3 {
   color: var(--accent);
 }
 
+.project-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  max-width: 780px;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.project-card {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-height: auto;
+  padding: 1rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.project-card-title {
+  color: #9fd6cf;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.project-card-stack,
+.project-card-result {
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.project-card-stack {
+  color: var(--heading);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.84rem;
+}
+
+.project-card-result {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .home-indicator {
   position: fixed;
   z-index: 4;

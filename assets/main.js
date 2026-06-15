@@ -123,10 +123,6 @@ function renderHome() {
                 data-section-index="${sectionIndex}"
                 data-section-title="${escapeHtml(item.title)}"
               >
-                <div class="resume-meta">
-                  <span>${escapeHtml(item.label)}</span>
-                  <time>${escapeHtml(item.meta)}</time>
-                </div>
                 <h2>${escapeHtml(item.title)}</h2>
                 ${item.body ? `<p>${escapeHtml(item.body)}</p>` : ''}
                 ${item.projects?.length ? projectList(item.projects) : ''}

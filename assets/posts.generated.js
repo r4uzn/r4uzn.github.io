@@ -33,6 +33,17 @@ export const posts = [
         "file": "2026-05-20-대충 적어보는 공유기 펌웨어 추출 과정.md"
     },
     {
+        "slug": "cmux-x-aim-hackerton",
+        "title": "CMUX X AIM Hackerton 후기",
+        "date": "2026-04-28",
+        "category": "Notes",
+        "tags": [
+            "Notes"
+        ],
+        "summary": "2026.04.26 (일) CMUX X AIM Hackerton 에 다녀왔다 트랙은 총 3가지였는데, 1. Developer Tooling: CLI 기반 개발자 도구를 만드는 트랙 2. Business & Apps: AI 서비스를 개발하는 트랙 3. AI Safety...",
+        "file": "2026-04-28-CMUX X AIM Hackerton 후기.md"
+    },
+    {
         "slug": "poc-ctf-2025-writeup",
         "title": "POC-CTF 2025 Writeup",
         "date": "2025-10-14",
@@ -183,17 +194,6 @@ export const posts = [
         ],
         "summary": "해당 프로그램은 책 빌리기, 읽기, 반납이 가능한 프로그램이다. borrow book() 책을 선택하게 되면 해당 책마다 할당된 크기(각각 0x100, 0x200, 0x300)만큼을 할당하고 memset을 통해 해당 메모리 공간을 0으로 초기화한 후, listbook[...",
         "file": "2025-04-30-[Dreamhack] pwn-library.md"
-    },
-    {
-        "slug": "cmux-x-aim-hackerton",
-        "title": "CMUX X AIM Hackerton 후기",
-        "date": "2025-04-28",
-        "category": "Notes",
-        "tags": [
-            "Notes"
-        ],
-        "summary": "2026.04.26 (일) CMUX X AIM Hackerton 에 다녀왔다 트랙은 총 3가지였는데, 1. Developer Tooling: CLI 기반 개발자 도구를 만드는 트랙 2. Business & Apps: AI 서비스를 개발하는 트랙 3. AI Safety...",
-        "file": "2025-04-28-CMUX X AIM Hackerton 후기.md"
     },
     {
         "slug": "hacktheon2025-writeup",

@@ -18,19 +18,19 @@ export const homeItems = [
         meta: 'Research / Development',
         projects: [
             {
-                name: 'UnrealEngine Fuzzing',
+                name: 'UnrealEngine Analysis / Fuzzing',
                 stack: 'AFL++ / ASan / WinDbg',
-                result: 'Engine parser fuzzing and crash reporting'
-            },
-            {
-                name: 'GodotEngine Fuzzing',
-                stack: 'AFL++ / WinAFL / WinDbg',
                 result: 'Engine parser fuzzing and crash reporting'
             },
             {
                 name: 'IoT Firmware, App Vulnerability Analysis',
                 stack: 'Firmware / Android / Network',
                 result: 'Firmware and companion app analysis with CVE assignment'
+            },
+            {
+                name: 'GodotEngine Analysis / Fuzzing',
+                stack: 'AFL++ / WinAFL / WinDbg',
+                result: 'Engine parser fuzzing and crash reporting'
             },
             {
                 name: 'HWP Viewer Analysis',

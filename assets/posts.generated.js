@@ -1,14 +1,14 @@
 export const posts = [
     {
-        "slug": "ls-strace-syscall",
-        "title": "ls는 어떻게 디렉터리를 읽을까 strace와 커널 소스로 보는 syscall 흐름",
+        "slug": "linux-kernel-ls-strace-syscall",
+        "title": "Linux Kernel - ls, strace, syscall",
         "date": "2026-06-16",
         "category": "Notes",
         "tags": [
             "Notes"
         ],
         "summary": "vmware에 리눅스 설치해서 앞으로 필요할 거 같은 패키지들을 한번에 설치 진행해주었다. linux source 를 설치하면 커널 소스 압축 파일을 /usr/src 경로에 넣어준다. 커널 소스는 커널을 이루는 C 코드이다. 리눅스는 사용자 프로그램(ls, bash,...",
-        "file": "2026-06-16-ls는 어떻게 디렉터리를 읽을까 strace와 커널 소스로 보는 syscall 흐름.md"
+        "file": "2026-06-16-Linux Kernel - ls, strace, syscall.md"
     },
     {
         "slug": "cve-2023-21768-1-day",

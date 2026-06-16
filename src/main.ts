@@ -140,7 +140,7 @@ function renderHome(): string {
 
       <aside class="home-indicator" aria-label="Current section">
         <span id="home-section-count">00</span>
-        <strong id="home-section-title">${profile.name}</strong>
+        <strong id="home-section-title">Introduce</strong>
       </aside>
 
       <section class="resume-showcase" aria-label="Resume highlights">
@@ -601,7 +601,21 @@ function initHomeMotion(): () => void {
 
   const updateActiveItem = () => {
     const viewportCenter = window.innerHeight * 0.52;
-    let activeItem = items[0];
+    const firstItem = items[0];
+
+    if (!firstItem || firstItem.getBoundingClientRect().top > viewportCenter) {
+      for (const item of items) {
+        item.classList.remove('is-active');
+      }
+
+      if (title && count) {
+        title.textContent = 'Introduce';
+        count.textContent = '00';
+      }
+      return;
+    }
+
+    let activeItem = firstItem;
     let activeDistance = Number.POSITIVE_INFINITY;
 
     for (const item of items) {

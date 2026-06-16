@@ -1,16 +1,5 @@
 export const posts = [
     {
-        "slug": "linux-kernel-ls-strace-syscall",
-        "title": "Linux Kernel - ls, strace, syscall",
-        "date": "2026-06-16",
-        "category": "Notes",
-        "tags": [
-            "Notes"
-        ],
-        "summary": "vmware에 리눅스 설치해서 앞으로 필요할 거 같은 패키지들을 한번에 설치 진행해주었다. linux source 를 설치하면 커널 소스 압축 파일을 /usr/src 경로에 넣어준다. 커널 소스는 커널을 이루는 C 코드이다. 리눅스는 사용자 프로그램(ls, bash,...",
-        "file": "2026-06-16-Linux Kernel - ls, strace, syscall.md"
-    },
-    {
         "slug": "cve-2023-21768-1-day",
         "title": "CVE-2023-21768 1-day 분석",
         "date": "2026-06-11",
@@ -20,6 +9,17 @@ export const posts = [
         ],
         "summary": "CVE 2023 21768 CVE 2023 21768은 Windows의 AFD, 즉 Ancillary Function Driver for WinSock에서 발생한 로컬 권한 상승 취약점이다. 중요한 부분은 AFD 내부의 NotifySock 관련 처리 경로에서 유저가 전...",
         "file": "2026-06-11-CVE-2023-21768 1-day 분석.md"
+    },
+    {
+        "slug": "linux-kernel-ls-strace-syscall",
+        "title": "Linux Kernel - ls, strace, syscall",
+        "date": "2026-06-01",
+        "category": "Notes",
+        "tags": [
+            "Notes"
+        ],
+        "summary": "vmware에 리눅스 설치해서 앞으로 필요할 거 같은 패키지들을 한번에 설치 진행해주었다. linux source 를 설치하면 커널 소스 압축 파일을 /usr/src 경로에 넣어준다. 커널 소스는 커널을 이루는 C 코드이다. 리눅스는 사용자 프로그램(ls, bash,...",
+        "file": "2026-06-01-Linux Kernel - ls, strace, syscall.md"
     },
     {
         "slug": "poc-ctf-2025-writeup",

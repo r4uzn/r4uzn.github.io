@@ -22,6 +22,17 @@ export const posts = [
         "file": "2026-06-01-Linux Kernel - ls, strace, syscall.md"
     },
     {
+        "slug": "post-3",
+        "title": "대충 적어보는 공유기 펌웨어 추출 과정",
+        "date": "2026-05-20",
+        "category": "Notes",
+        "tags": [
+            "Notes"
+        ],
+        "summary": "예전부터 펌웨어 취약점 분석을 해보고 싶었는데, 기회가 되어 진행하게 되었다. 펌웨어 분석 프로젝트에서 제일 힘들었던 부분은 펌웨어를 추출하는 과정이었다. 보통 펌웨어 분석이라고 하면 제조사 홈페이지에서 .bin 파일을 내려받고 binwalk로 추출하는데, 우리 프로젝...",
+        "file": "2026-05-20-대충 적어보는 공유기 펌웨어 추출 과정.md"
+    },
+    {
         "slug": "poc-ctf-2025-writeup",
         "title": "POC-CTF 2025 Writeup",
         "date": "2025-10-14",

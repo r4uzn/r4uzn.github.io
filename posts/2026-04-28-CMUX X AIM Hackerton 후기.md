@@ -38,6 +38,6 @@ promptfoo, garak 등 각 도구를 별도의 CLI, 구성 및 결과 형식으로
 
 [Mindful Lab CEO 님 링크드인 해커톤 노하우](https://www.linkedin.com/feed/update/urn:li:activity:7454452006481616897/)
 
-비즈니스 트랙을 1등하신 분의 글인데, 읽어보면 좋을 것 같다.
+비즈니스 트랙 1등하신 분의 글인데, 읽어보면 좋을 것 같다.
 
 좋은 경험이었다!

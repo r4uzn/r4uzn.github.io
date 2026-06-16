@@ -185,6 +185,17 @@ export const posts = [
         "file": "2025-04-30-[Dreamhack] pwn-library.md"
     },
     {
+        "slug": "cmux-x-aim-hackerton",
+        "title": "CMUX X AIM Hackerton 후기",
+        "date": "2025-04-28",
+        "category": "Notes",
+        "tags": [
+            "Notes"
+        ],
+        "summary": "2026.04.26 (일) CMUX X AIM Hackerton 에 다녀왔다 트랙은 총 3가지였는데, 1. Developer Tooling: CLI 기반 개발자 도구를 만드는 트랙 2. Business & Apps: AI 서비스를 개발하는 트랙 3. AI Safety...",
+        "file": "2025-04-28-CMUX X AIM Hackerton 후기.md"
+    },
+    {
         "slug": "hacktheon2025-writeup",
         "title": "Hacktheon2025 예선전-Writeup",
         "date": "2025-04-27",

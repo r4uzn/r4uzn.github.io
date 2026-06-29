@@ -50,7 +50,7 @@ export const homeItems = [
         meta: 'Education / Study / Service',
         details: [
             '공주대학교 정보보호영재교육원 고등부 5기',
-            '육군 정보보호병, 사이버방호실 복무',
+            '육군 정보보호병 - 사이버방호실 복무',
             'WhiteHat School(WHS) 3기',
             'K-Shield Jr 16기 - 모의해킹 및 취약점 진단',
             'ION Study Crew - LLM/AI Agent 취약점 분석 및 최신 공격 기법 연구',

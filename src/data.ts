@@ -48,11 +48,6 @@ export const homeItems: HomeItem[] = [
         result: 'Engine parser fuzzing and crash reporting'
       },
       {
-        name: 'HWP Viewer Analysis',
-        stack: 'WinDbg / IDA',
-        result: 'Document viewer reverse engineering'
-      },
-      {
         name: 'Risky Behavior Detection CCTV',
         stack: 'YOLO / RTSP / Computer Vision',
         result: 'Real-time CCTV detection pipeline'
@@ -77,8 +72,8 @@ export const homeItems: HomeItem[] = [
     title: 'CTF',
     meta: 'Competition Records',
     details: [
-      '2026. DEFCON CTF Qualifier 3rd (Team : Cold Fusion)',
-      '2026. Hacktheon CTF Qualifier 7th (Team : 나는야임영웅)',
+      '2026. DEFCON CTF Qualifier 3rd (Team : Cold Fusion) - Finalist',
+      '2026. Hacktheon CTF Qualifier 7th (Team : 나는야임영웅) - Finalist',
       '2026. TRX CTF 11th (Team : Fermion)',
       '2025. WHS CTF 3rd (Team : 플래그 데몬 헌터스)'
     ]

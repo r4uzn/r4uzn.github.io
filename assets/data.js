@@ -60,7 +60,7 @@ export const homeItems = [
             '2026. DEFCON CTF Qualifier 3rd (Team : Cold Fusion) - Finalist',
             '2026. Hacktheon CTF Qualifier 7th (Team : 나는야임영웅) - Finalist',
             '2026. TRX CTF 11th (Team : Fermion)',
-            '2025. WHS CTF 3rd (Team : 플래그 데몬 헌터스)'
+            '2025. WHS CTF 3rd (Team : 플래그 데몬 헌터스) - Prize'
         ]
     },
     {

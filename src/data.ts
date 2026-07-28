@@ -83,7 +83,7 @@ export const homeItems: HomeItem[] = [
     title: 'Awards',
     meta: '2018 - 2026',
     details: [
-      '2018. Kongju National University Information Security Gifted Education Center, Advanced High School B, Grand Prize',
+      '2018. Information Security Gifted Education Center, Advanced High School B, Grand Prize',
       '2024. 11. Daejeon University 2nd White Hacker Competition (CTF), Grand Prize',
       '2024. 12. IoT Innovation Convergence University 2024 IN-JEJU Challenge, Excellence Award',
       '2025. 9. WhiteHat School 3rd CTF, 3rd Place Encouragement Award',

@@ -14,7 +14,7 @@ export type HomeItem = {
 
 export const profile = {
   name: 'rauzn',
-  mainName: 'Sungmin Kang | rauzn',
+  mainName: 'Sungmin Kang',
   role: 'Security Researcher',
   headline: 'Research Team : Jeroscope | CTF Team : Fermion',
   intro: '',

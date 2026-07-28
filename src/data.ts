@@ -48,9 +48,9 @@ export const homeItems: HomeItem[] = [
         result: 'Engine parser fuzzing and crash reporting'
       },
       {
-        name: 'Risky Behavior Detection CCTV',
+        name: 'Risky Behavior Detection System',
         stack: 'YOLO / RTSP / Computer Vision',
-        result: 'Real-time CCTV detection pipeline'
+        result: 'Real-time system detection pipeline'
       }
     ]
   },

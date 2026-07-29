@@ -5,8 +5,19 @@ if (!appRoot) {
     throw new Error('Missing #app root');
 }
 const app = appRoot;
+const SHOW_TEMPORARY_NOT_FOUND = true;
 let teardownMotion = () => { };
 let teardownLightbox = () => { };
+function renderTemporaryNotFound() {
+    document.title = '404 NOT FOUND';
+    document.body.classList.add('temporary-not-found-mode');
+    app.innerHTML = `
+    <main class="temporary-not-found" aria-labelledby="temporary-not-found-title">
+      <h1 id="temporary-not-found-title">404 NOT FOUND</h1>
+    </main>
+  `;
+    window.scrollTo({ top: 0 });
+}
 function escapeHtml(value) {
     return value
         .replaceAll('&', '&amp;')
@@ -561,5 +572,10 @@ function render() {
     initPageMotion(route.name);
     window.scrollTo({ top: 0 });
 }
-window.addEventListener('hashchange', render);
-render();
+if (SHOW_TEMPORARY_NOT_FOUND) {
+    renderTemporaryNotFound();
+}
+else {
+    window.addEventListener('hashchange', render);
+    render();
+}

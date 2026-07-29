@@ -106,46 +106,6 @@ main {
   padding: 4rem 0 6rem;
 }
 
-.temporary-not-found-mode {
-  overflow: hidden;
-}
-
-main.temporary-not-found {
-  width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  padding: 2rem;
-  display: grid;
-  place-items: center;
-}
-
-.temporary-not-found h1 {
-  margin: 0;
-  color: #98fff0;
-  font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: clamp(2.75rem, 12vw, 9rem);
-  font-weight: 800;
-  letter-spacing: 0;
-  line-height: 1;
-  text-align: center;
-  text-shadow:
-    0 0 12px rgba(152, 255, 240, 0.72),
-    0 0 36px rgba(152, 255, 240, 0.42);
-  animation: mint-blink 1.05s steps(2, end) infinite;
-}
-
-@keyframes mint-blink {
-  0%,
-  46% {
-    opacity: 1;
-  }
-
-  47%,
-  100% {
-    opacity: 0.18;
-  }
-}
-
 .home-intro {
   min-height: 58vh;
   max-width: 720px;
@@ -786,10 +746,6 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .temporary-not-found h1 {
-    animation: none;
-  }
-
   [data-motion],
   .resume-item,
   .resume-item h2,

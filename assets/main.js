@@ -1,3 +1,19 @@
+import { posts as generatedPosts } from './posts.generated.js';
+const postEntries = {};
+for (const post of generatedPosts) {
+    postEntries[`${post.title}.md`] = {
+        kind: 'file',
+        content: [
+            `# ${post.title}`,
+            '',
+            `date: ${post.date}`,
+            `category: ${post.category}`,
+            `tags: ${post.tags.join(', ')}`,
+            '',
+            post.content
+        ].join('\n')
+    };
+}
 const fileSystem = {
     kind: 'directory',
     entries: {
@@ -7,15 +23,16 @@ const fileSystem = {
                 'r4uzn terminal blog',
                 '',
                 'This space is a command-line archive for security research.',
-                'The archive is being organized. Start with these commands:',
+                `${generatedPosts.length} public posts are available. Start with these commands:`,
                 '',
                 '  whoami',
-                '  ls',
+                '  ls posts',
+                '  cat "posts/<title>.md"',
                 '  help'
             ].join('\n')
         },
         notes: { kind: 'directory', entries: {} },
-        posts: { kind: 'directory', entries: {} },
+        posts: { kind: 'directory', entries: postEntries },
         projects: { kind: 'directory', entries: {} }
     }
 };
@@ -319,4 +336,3 @@ input.addEventListener('keydown', (event) => {
 terminal.addEventListener('pointerdown', () => input.focus());
 updatePrompt();
 input.focus();
-export {};

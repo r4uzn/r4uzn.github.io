@@ -1,4 +1,4 @@
-export {};
+import { posts as generatedPosts } from './posts.generated.js';
 
 type FileNode = { kind: 'file'; content: string };
 type DirectoryNode = { kind: 'directory'; entries: Record<string, FsNode> };
@@ -6,6 +6,23 @@ type FsNode = FileNode | DirectoryNode;
 type Tone = 'normal' | 'muted' | 'accent' | 'directory' | 'error';
 type OutputLine = { text: string; tone?: Tone };
 type Result = { clear?: boolean; lines?: OutputLine[] };
+
+const postEntries: Record<string, FsNode> = {};
+
+for (const post of generatedPosts) {
+  postEntries[`${post.title}.md`] = {
+    kind: 'file',
+    content: [
+      `# ${post.title}`,
+      '',
+      `date: ${post.date}`,
+      `category: ${post.category}`,
+      `tags: ${post.tags.join(', ')}`,
+      '',
+      post.content
+    ].join('\n')
+  };
+}
 
 const fileSystem: DirectoryNode = {
   kind: 'directory',
@@ -16,15 +33,16 @@ const fileSystem: DirectoryNode = {
         'r4uzn terminal blog',
         '',
         'This space is a command-line archive for security research.',
-        'The archive is being organized. Start with these commands:',
+        `${generatedPosts.length} public posts are available. Start with these commands:`,
         '',
         '  whoami',
-        '  ls',
+        '  ls posts',
+        '  cat "posts/<title>.md"',
         '  help'
       ].join('\n')
     },
     notes: { kind: 'directory', entries: {} },
-    posts: { kind: 'directory', entries: {} },
+    posts: { kind: 'directory', entries: postEntries },
     projects: { kind: 'directory', entries: {} }
   }
 };

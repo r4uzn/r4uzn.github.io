@@ -148,6 +148,7 @@ const posts = files
       category,
       tags: tags.length ? tags : ['Notes'],
       summary: summaryFromBody(body),
+      content: body,
       file
     };
   })
@@ -161,6 +162,7 @@ const generated = `export type Post = {
   category: string;
   tags: string[];
   summary: string;
+  content: string;
   file: string;
 };
 

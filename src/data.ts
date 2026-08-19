@@ -72,6 +72,7 @@ export const homeItems: HomeItem[] = [
     title: 'CTF',
     meta: 'Competition Records',
     details: [
+      '2026. DEFCON CTF Final 4th (Team : Cold Fusion)',
       '2026. DEFCON CTF Qualifier 3rd (Team : Cold Fusion) - Finalist',
       '2026. Hacktheon CTF Qualifier 7th (Team : 나는야임영웅) - Finalist',
       '2026. TRX CTF 11th (Team : Fermion)',

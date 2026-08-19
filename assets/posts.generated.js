@@ -66,18 +66,6 @@ export const posts = [
         "file": "2025-07-15-l3akcTF 2025 Writeup.md"
     },
     {
-        "slug": "srop",
-        "title": "srop",
-        "date": "2025-07-03",
-        "category": "Pwn",
-        "tags": [
-            "Pwn",
-            "System"
-        ],
-        "summary": "운영 체제는 User Mode와 Kernel Mode로 나뉜다. 실제로 파일을 생성하고, 프로그램을 실행하는 모든 작업은 이 두개의 모드가 서로 상호 작용하면서 이뤄진다. Signal : 프로세스에 특정 정보를 전달하는 매개체 운영체제는 자원관리를 위해 일반적으로는 유...",
-        "file": "2025-07-03-srop.md"
-    },
-    {
         "slug": "greyctf-2025-writeup",
         "title": "greyCTF 2025 Writeup",
         "date": "2025-06-04",
@@ -207,7 +195,6 @@ export const posts = [
 export const categories = [
     "Notes",
     "CTF",
-    "Pwn",
     "Reversing",
     "Tooling"
 ];

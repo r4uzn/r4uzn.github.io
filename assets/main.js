@@ -104,6 +104,16 @@ function renderHome() {
         <p class="eyebrow">${escapeHtml(profile.role)}</p>
         <h1>${profile.mainName}</h1>
         <p class="headline">${highlightedHeadline(profile.headline)}</p>
+        <div class="headline-socials" aria-label="Social links">
+          ${profile.socialLinks
+        .map((link) => `
+                <a class="headline-social-link" href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer">
+                  <span>${escapeHtml(link.label)}</span>
+                  <strong>${escapeHtml(link.value)}</strong>
+                </a>
+              `)
+        .join('')}
+        </div>
         ${profile.intro ? `<p class="intro">${escapeHtml(profile.intro)}</p>` : ''}
         <div class="focus-row">${tagList(profile.focus)}</div>
       </section>

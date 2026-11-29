@@ -17,6 +17,14 @@ export const profile = {
   mainName: 'Sungmin Kang',
   role: 'Security Researcher',
   headline: 'Research Team : Jeroscope | CTF Team : Fermion, RubiyaLab',
+  socialLinks: [
+    { label: 'X', value: '@_rauzn', href: 'https://x.com/_rauzn' },
+    {
+      label: 'LinkedIn',
+      value: 'kangsungmin',
+      href: 'https://www.linkedin.com/in/kangsungmin/'
+    }
+  ],
   intro: '',
   focus: ['Pwnable', 'Reversing', 'Web', 'Kernel', 'Fuzzing'],
   links: [

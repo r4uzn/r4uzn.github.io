@@ -43,7 +43,8 @@ function projectList(projects) {
 function highlightedHeadline(value) {
     return escapeHtml(value)
         .replace('Jeroscope', '<span class="team-name team-name--research">Jeroscope</span>')
-        .replace('Fermion', '<span class="team-name team-name--ctf">Fermion</span>');
+        .replace('Fermion', '<span class="team-name team-name--ctf">Fermion</span>')
+        .replace('RubiyaLab', '<span class="team-name team-name--rubiya">RubiyaLab</span>');
 }
 function postUrl(slug) {
     return `#/post/${encodeURIComponent(slug)}`;

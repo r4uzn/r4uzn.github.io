@@ -83,7 +83,7 @@ export const homeItems: HomeItem[] = [
       '2026. HITCON CTF 1st (Team : KORdex)',
       '2026. DEFCON CTF Final 4th (Team : Cold Fusion)',
       '2026. DEFCON CTF Qualifier 3rd (Team : Cold Fusion)',
-      '2026. Hacktheon CTF Finalist (Team : 나는야임영웅)',
+      '2026. Hacktheon CTF Final (Team : 나는야임영웅)',
       '2026. Hacktheon CTF Qualifier 7th (Team : 나는야임영웅)',
       '2026. TRX CTF 11th (Team : Fermion)',
       '2025. WHS CTF 3rd (Team : 플래그 데몬 헌터스) - Prize'

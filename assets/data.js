@@ -2,7 +2,7 @@ export const profile = {
     name: 'rauzn',
     mainName: 'Sungmin Kang',
     role: 'Security Researcher',
-    headline: 'Research Team : Jeroscope | CTF Team : Fermion',
+    headline: 'Research Team : Jeroscope | CTF Team : Fermion, RubiyaLab',
     intro: '',
     focus: ['Pwnable', 'Reversing', 'Web', 'Kernel', 'Fuzzing'],
     links: [

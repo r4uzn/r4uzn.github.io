@@ -34,23 +34,19 @@ export const homeItems: HomeItem[] = [
     projects: [
       {
         name: 'UnrealEngine Analysis / Fuzzing',
-        stack: 'AFL++ / ASan / WinDbg',
-        result: 'Engine parser fuzzing and crash reporting'
+        stack: 'AFL++ / ASan / WinDbg'
       },
       {
         name: 'IoT Firmware, App Vulnerability Analysis',
-        stack: 'Firmware / Android / Network',
-        result: 'Firmware and companion app analysis with CVE assignment'
+        stack: 'Firmware / Android / Network'
       },
       {
         name: 'GodotEngine Analysis / Fuzzing',
-        stack: 'AFL++ / WinAFL / WinDbg',
-        result: 'Engine parser fuzzing and crash reporting'
+        stack: 'AFL++ / WinAFL / WinDbg'
       },
       {
         name: 'Risky Behavior Detection System',
-        stack: 'YOLO / RTSP / Computer Vision',
-        result: 'Real-time system detection pipeline'
+        stack: 'YOLO / RTSP / Computer Vision'
       },
       {
         name: 'Windows Defender Antivirus Vulnerability Analysis',
@@ -76,8 +72,8 @@ export const homeItems: HomeItem[] = [
     title: 'CTF',
     meta: 'Competition Records',
     details: [
-      '2026. DEFCON CTF Final 4th (Team : Cold Fusion)',
       '2026. HITCON CTF 1st (Team : KORdex)',
+      '2026. DEFCON CTF Final 4th (Team : Cold Fusion)',
       '2026. DEFCON CTF Qualifier 3rd (Team : Cold Fusion) - Finalist',
       '2026. Hacktheon CTF Qualifier 7th (Team : 나는야임영웅) - Finalist',
       '2026. TRX CTF 11th (Team : Fermion)',

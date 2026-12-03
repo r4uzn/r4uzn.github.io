@@ -153,7 +153,7 @@ function renderHome() {
 }
 function renderProfileOnly() {
     return `
-    <main>
+    <main class="profile-only">
       <section class="home-intro" data-motion aria-labelledby="profile-name">
         <p class="eyebrow">${escapeHtml(profile.role)}</p>
         <h1 id="profile-name">${escapeHtml(profile.mainName)}</h1>

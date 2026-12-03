@@ -7,6 +7,7 @@ if (!appRoot) {
 const app = appRoot;
 let teardownMotion = () => { };
 let teardownLightbox = () => { };
+const PROFILE_ONLY_MODE = true;
 function escapeHtml(value) {
     return value
         .replaceAll('&', '&amp;')
@@ -149,6 +150,26 @@ function renderHome() {
         .join('')}
       </section>
     `, 'home');
+}
+function renderProfileOnly() {
+    return `
+    <main>
+      <section class="home-intro" data-motion aria-labelledby="profile-name">
+        <p class="eyebrow">${escapeHtml(profile.role)}</p>
+        <h1 id="profile-name">${escapeHtml(profile.mainName)}</h1>
+        <div class="headline-socials" aria-label="Social links">
+          ${profile.socialLinks
+        .map((link) => `
+                <a class="headline-social-link" href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer">
+                  <span>${escapeHtml(link.label)}</span>
+                  <strong>${escapeHtml(link.value)}</strong>
+                </a>
+              `)
+        .join('')}
+        </div>
+      </section>
+    </main>
+  `;
 }
 function renderPostCard(post) {
     return `
@@ -553,6 +574,12 @@ function render() {
     teardownMotion = () => { };
     teardownLightbox();
     teardownLightbox = () => { };
+    if (PROFILE_ONLY_MODE) {
+        app.innerHTML = renderProfileOnly();
+        initPageMotion('home');
+        window.scrollTo({ top: 0 });
+        return;
+    }
     const route = parseRoute();
     if (route.name === 'post') {
         void renderPost(route.slug);

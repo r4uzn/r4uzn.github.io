@@ -155,6 +155,16 @@ function renderProfileOnly() {
     return `
     <main class="profile-only">
       <section class="home-intro" data-motion aria-label="Social profiles">
+        <a class="profile-avatar-link" href="https://github.com/r4uzn" target="_blank" rel="noreferrer" aria-label="Open r4uzn on GitHub">
+          <img
+            class="profile-avatar"
+            src="https://github.com/r4uzn.png?size=320"
+            alt="r4uzn GitHub profile"
+            width="160"
+            height="160"
+            fetchpriority="high"
+          />
+        </a>
         <div class="headline-socials" aria-label="Social links">
           ${profile.socialLinks
         .map((link) => `

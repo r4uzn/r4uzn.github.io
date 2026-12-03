@@ -135,7 +135,7 @@ main.profile-only {
 .profile-only .headline-socials {
   justify-content: center;
   gap: 0.8rem;
-  margin-top: 1.4rem;
+  margin-top: 0;
 }
 
 .profile-only .headline-social-link {
@@ -803,7 +803,7 @@ h3 {
 
   .profile-only .headline-socials {
     gap: 0.45rem;
-    margin-top: 1.2rem;
+    margin-top: 0;
   }
 
   .profile-only .headline-social-link {

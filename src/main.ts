@@ -194,9 +194,7 @@ function renderHome(): string {
 function renderProfileOnly(): string {
   return `
     <main class="profile-only">
-      <section class="home-intro" data-motion aria-labelledby="profile-name">
-        <p class="eyebrow">${escapeHtml(profile.role)}</p>
-        <h1 id="profile-name">${escapeHtml(profile.mainName)}</h1>
+      <section class="home-intro" data-motion aria-label="Social profiles">
         <div class="headline-socials" aria-label="Social links">
           ${profile.socialLinks
             .map(

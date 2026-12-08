@@ -276,10 +276,13 @@ function initProfileBreakout() {
     const updateScore = () => {
         scoreLabel.textContent = `${String(destroyed).padStart(2, '0')} / ${totalBricks} · BALL ${String(balls.length).padStart(2, '0')}`;
     };
-    const updateTimer = () => {
+    const formatElapsedTime = () => {
         const minutes = String(Math.floor(elapsedMs / 60_000)).padStart(2, '0');
         const seconds = ((elapsedMs % 60_000) / 1000).toFixed(1).padStart(4, '0');
-        timeLabel.textContent = `TIME ${minutes}:${seconds}`;
+        return `${minutes}:${seconds}`;
+    };
+    const updateTimer = () => {
+        timeLabel.textContent = `TIME ${formatElapsedTime()}`;
     };
     const createBricks = () => {
         const next = [];
@@ -384,10 +387,13 @@ function initProfileBreakout() {
             ctx.textAlign = 'center';
             ctx.fillStyle = '#f5f6f7';
             ctx.font = '700 28px ui-sans-serif, system-ui, sans-serif';
-            ctx.fillText(phase === 'won' ? 'CLEAR' : 'GAME OVER', world.width / 2, world.height / 2 - 8);
+            ctx.fillText(phase === 'won' ? 'CLEAR' : 'GAME OVER', world.width / 2, world.height / 2 - 34);
+            ctx.fillStyle = '#8fd8d2';
+            ctx.font = '700 22px SFMono-Regular, Consolas, monospace';
+            ctx.fillText(`TIME ${formatElapsedTime()}`, world.width / 2, world.height / 2 + 2);
             ctx.fillStyle = '#8e949b';
             ctx.font = '14px SFMono-Regular, Consolas, monospace';
-            ctx.fillText('Press Space / Enter to restart', world.width / 2, world.height / 2 + 24);
+            ctx.fillText('Press Space / Enter to restart', world.width / 2, world.height / 2 + 36);
         }
     };
     const hitBrick = (activeBall, brick, previousX, previousY, effects) => {

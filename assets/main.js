@@ -288,6 +288,12 @@ function initProfileBreakout() {
         const next = [];
         for (let row = 0; row < brickRows; row += 1) {
             for (let column = 0; column < brickColumns; column += 1) {
+                const patternModifier = modifierPattern[(row * brickColumns + column + row * 3) % modifierPattern.length] ?? '+1';
+                const modifier = row === brickRows - 1 && column === 7
+                    ? '+1'
+                    : row === brickRows - 1 && column === 8
+                        ? '-1'
+                        : patternModifier;
                 next.push({
                     x: brickMargin + column * (brickWidth + brickGap),
                     y: brickTop + row * (brickHeight + brickGap),
@@ -295,7 +301,7 @@ function initProfileBreakout() {
                     height: brickHeight,
                     alive: true,
                     row,
-                    modifier: modifierPattern[(row * brickColumns + column + row * 3) % modifierPattern.length] ?? '+1'
+                    modifier
                 });
             }
         }
@@ -447,6 +453,10 @@ function initProfileBreakout() {
                     balls.push(createBall(original, index));
                 }
             }
+        }
+        else if (balls.length === 1) {
+            balls = [];
+            phase = 'lost';
         }
         else if (balls.length > 1) {
             let removableIndex = balls.length - 1;

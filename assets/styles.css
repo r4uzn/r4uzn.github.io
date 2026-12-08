@@ -133,11 +133,10 @@ main.profile-only {
 }
 
 .profile-only .headline-socials {
-  align-items: stretch;
+  align-items: center;
   flex-direction: column;
-  gap: 0.65rem;
-  width: 18rem;
-  max-width: 100%;
+  gap: 0.8rem;
+  width: auto;
   margin-top: 0;
 }
 
@@ -168,11 +167,26 @@ main.profile-only {
 }
 
 .profile-only .headline-social-link {
-  justify-content: space-between;
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.7rem 1.05rem;
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  gap: 1rem;
+  width: 17rem;
+  max-width: 100%;
+  min-height: auto;
+  padding: 0.2rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   font-size: 1.0625rem;
+  text-align: left;
+}
+
+.profile-only .headline-social-link:hover,
+.profile-only .headline-social-link:focus-visible {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+  transform: translateX(0.2rem);
 }
 
 .profile-only .headline-social-link span {
@@ -833,7 +847,7 @@ h3 {
   }
 
   .profile-only .headline-socials {
-    gap: 0.55rem;
+    gap: 0.7rem;
     margin-top: 0;
   }
 
@@ -847,8 +861,9 @@ h3 {
   }
 
   .profile-only .headline-social-link {
-    min-height: 2.65rem;
-    padding: 0.58rem 0.78rem;
+    grid-template-columns: 4.75rem 1fr;
+    width: 15.5rem;
+    padding: 0.18rem 0;
   }
 
   .profile-only .headline-social-link span {

@@ -16,6 +16,7 @@ if (!appRoot) {
 const app: HTMLDivElement = appRoot;
 let teardownMotion = () => {};
 let teardownLightbox = () => {};
+let teardownProfileGame = () => {};
 const PROFILE_ONLY_MODE = true;
 
 function escapeHtml(value: string): string {
@@ -195,31 +196,404 @@ function renderProfileOnly(): string {
   return `
     <main class="profile-only">
       <section class="home-intro" data-motion aria-label="Social profiles">
-        <a class="profile-avatar-link" href="https://github.com/r4uzn" target="_blank" rel="noreferrer" aria-label="Open r4uzn on GitHub">
-          <img
-            class="profile-avatar"
-            src="https://github.com/r4uzn.png?size=320"
-            alt="r4uzn GitHub profile"
-            width="160"
-            height="160"
-            fetchpriority="high"
-          />
-        </a>
-        <div class="headline-socials" aria-label="Social links">
-          ${profile.socialLinks
-            .map(
-              (link) => `
-                <a class="headline-social-link" href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer">
-                  <span>${escapeHtml(link.label)}</span>
-                  <strong>${escapeHtml(link.value)}</strong>
-                </a>
-              `
-            )
-            .join('')}
+        <div id="profile-social-view" class="profile-social-view">
+          <button id="profile-avatar-trigger" class="profile-avatar-link" type="button" aria-label="Play profile breakout">
+            <img
+              class="profile-avatar"
+              src="https://github.com/r4uzn.png?size=320"
+              alt="r4uzn GitHub profile"
+              width="160"
+              height="160"
+              fetchpriority="high"
+            />
+          </button>
+          <div class="headline-socials" aria-label="Social links">
+            ${profile.socialLinks
+              .map(
+                (link) => `
+                  <a class="headline-social-link" href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer">
+                    <span>${escapeHtml(link.label)}</span>
+                    <strong>${escapeHtml(link.value)}</strong>
+                  </a>
+                `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div id="breakout-game" class="breakout-game" hidden>
+          <div class="breakout-hud" aria-live="polite">
+            <strong>PROFILE BREAKOUT</strong>
+            <span id="breakout-score">00 / 35</span>
+          </div>
+          <canvas
+            id="breakout-canvas"
+            class="breakout-canvas"
+            width="760"
+            height="480"
+            tabindex="0"
+            aria-label="Profile image breakout game. Use the mouse, touch, or left and right arrow keys to move the paddle."
+          ></canvas>
+          <div class="breakout-controls">
+            <span>Mouse · Touch · ← → · Click to retry</span>
+            <button id="breakout-back" type="button">Back</button>
+          </div>
         </div>
       </section>
     </main>
   `;
+}
+
+function initProfileBreakout(): () => void {
+  const socialView = document.querySelector<HTMLElement>('#profile-social-view');
+  const game = document.querySelector<HTMLElement>('#breakout-game');
+  const trigger = document.querySelector<HTMLButtonElement>('#profile-avatar-trigger');
+  const back = document.querySelector<HTMLButtonElement>('#breakout-back');
+  const canvas = document.querySelector<HTMLCanvasElement>('#breakout-canvas');
+  const scoreLabel = document.querySelector<HTMLElement>('#breakout-score');
+  const avatar = trigger?.querySelector<HTMLImageElement>('.profile-avatar');
+  const context = canvas?.getContext('2d');
+
+  if (!socialView || !game || !trigger || !back || !canvas || !scoreLabel || !avatar || !context) {
+    return () => {};
+  }
+
+  const ctx = context;
+  const world = { width: canvas.width, height: canvas.height };
+  const paddle = { x: 0, y: world.height - 34, width: 118, height: 12, speed: 8.5 };
+  const ball = { x: 0, y: 0, radius: 15, vx: 4.7, vy: -4.7 };
+  const keys = new Set<string>();
+  const brickRows = 5;
+  const brickColumns = 7;
+  const brickGap = 8;
+  const brickMargin = 28;
+  const brickTop = 54;
+  const brickHeight = 22;
+  const totalBricks = brickRows * brickColumns;
+  const brickWidth =
+    (world.width - brickMargin * 2 - brickGap * (brickColumns - 1)) / brickColumns;
+
+  type Phase = 'idle' | 'intro' | 'running' | 'won' | 'lost';
+  type Brick = { x: number; y: number; width: number; height: number; alive: boolean; row: number };
+
+  let phase: Phase = 'idle';
+  let bricks: Brick[] = [];
+  let destroyed = 0;
+  let frame = 0;
+  let previousTime = 0;
+  let introStarted = 0;
+  let isOpen = false;
+
+  const clamp = (value: number, min: number, max: number): number =>
+    Math.min(max, Math.max(min, value));
+
+  const updateScore = () => {
+    scoreLabel.textContent = `${String(destroyed).padStart(2, '0')} / ${totalBricks}`;
+  };
+
+  const createBricks = (): Brick[] => {
+    const next: Brick[] = [];
+
+    for (let row = 0; row < brickRows; row += 1) {
+      for (let column = 0; column < brickColumns; column += 1) {
+        next.push({
+          x: brickMargin + column * (brickWidth + brickGap),
+          y: brickTop + row * (brickHeight + brickGap),
+          width: brickWidth,
+          height: brickHeight,
+          alive: true,
+          row
+        });
+      }
+    }
+
+    return next;
+  };
+
+  const resetGame = () => {
+    paddle.x = (world.width - paddle.width) / 2;
+    ball.x = world.width / 2;
+    ball.y = paddle.y - ball.radius - 3;
+    ball.vx = 4.7;
+    ball.vy = -4.7;
+    bricks = createBricks();
+    destroyed = 0;
+    phase = 'intro';
+    introStarted = performance.now();
+    previousTime = introStarted;
+    updateScore();
+  };
+
+  const drawBall = (x: number, y: number, radius: number) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.clip();
+
+    if (avatar.complete && avatar.naturalWidth > 0) {
+      ctx.drawImage(avatar, x - radius, y - radius, radius * 2, radius * 2);
+    } else {
+      ctx.fillStyle = '#8fd8d2';
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    }
+
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = '#8fd8d2';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  };
+
+  const draw = (time: number) => {
+    ctx.clearRect(0, 0, world.width, world.height);
+    ctx.fillStyle = '#070809';
+    ctx.fillRect(0, 0, world.width, world.height);
+
+    for (const brick of bricks) {
+      if (!brick.alive) {
+        continue;
+      }
+
+      const alpha = 0.08 + brick.row * 0.025;
+      ctx.fillStyle = `rgba(143, 216, 210, ${alpha})`;
+      ctx.strokeStyle = '#30363d';
+      ctx.lineWidth = 1;
+      ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
+      ctx.strokeRect(brick.x + 0.5, brick.y + 0.5, brick.width - 1, brick.height - 1);
+    }
+
+    ctx.fillStyle = '#d6d8db';
+    ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+    ctx.fillStyle = '#8fd8d2';
+    ctx.fillRect(paddle.x, paddle.y, paddle.width, 2);
+
+    if (phase === 'intro') {
+      const progress = clamp((time - introStarted) / 620, 0, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const startY = 125;
+      const radius = 72 + (ball.radius - 72) * eased;
+      const y = startY + (ball.y - startY) * eased;
+      drawBall(ball.x, y, radius);
+    } else {
+      drawBall(ball.x, ball.y, ball.radius);
+    }
+
+    if (phase === 'won' || phase === 'lost') {
+      ctx.fillStyle = 'rgba(7, 8, 9, 0.76)';
+      ctx.fillRect(0, 0, world.width, world.height);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f5f6f7';
+      ctx.font = '700 28px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillText(phase === 'won' ? 'CLEAR' : 'GAME OVER', world.width / 2, world.height / 2 - 8);
+      ctx.fillStyle = '#8e949b';
+      ctx.font = '14px SFMono-Regular, Consolas, monospace';
+      ctx.fillText('Click to restart', world.width / 2, world.height / 2 + 24);
+    }
+  };
+
+  const hitBrick = (brick: Brick, previousX: number, previousY: number): boolean => {
+    const closestX = clamp(ball.x, brick.x, brick.x + brick.width);
+    const closestY = clamp(ball.y, brick.y, brick.y + brick.height);
+    const deltaX = ball.x - closestX;
+    const deltaY = ball.y - closestY;
+
+    if (deltaX * deltaX + deltaY * deltaY > ball.radius * ball.radius) {
+      return false;
+    }
+
+    brick.alive = false;
+    destroyed += 1;
+    updateScore();
+
+    if (
+      previousX + ball.radius <= brick.x ||
+      previousX - ball.radius >= brick.x + brick.width
+    ) {
+      ball.vx *= -1;
+    } else if (
+      previousY + ball.radius <= brick.y ||
+      previousY - ball.radius >= brick.y + brick.height
+    ) {
+      ball.vy *= -1;
+    } else {
+      ball.vy *= -1;
+    }
+
+    if (destroyed === totalBricks) {
+      phase = 'won';
+    }
+
+    return true;
+  };
+
+  const update = (delta: number) => {
+    const scale = clamp(delta / 16.667, 0.45, 1.8);
+
+    if (keys.has('ArrowLeft') || keys.has('KeyA')) {
+      paddle.x -= paddle.speed * scale;
+    }
+    if (keys.has('ArrowRight') || keys.has('KeyD')) {
+      paddle.x += paddle.speed * scale;
+    }
+    paddle.x = clamp(paddle.x, 0, world.width - paddle.width);
+
+    const previousX = ball.x;
+    const previousY = ball.y;
+    ball.x += ball.vx * scale;
+    ball.y += ball.vy * scale;
+
+    if (ball.x - ball.radius <= 0) {
+      ball.x = ball.radius;
+      ball.vx = Math.abs(ball.vx);
+    } else if (ball.x + ball.radius >= world.width) {
+      ball.x = world.width - ball.radius;
+      ball.vx = -Math.abs(ball.vx);
+    }
+
+    if (ball.y - ball.radius <= 0) {
+      ball.y = ball.radius;
+      ball.vy = Math.abs(ball.vy);
+    }
+
+    if (
+      ball.vy > 0 &&
+      ball.y + ball.radius >= paddle.y &&
+      previousY + ball.radius <= paddle.y + paddle.height &&
+      ball.x + ball.radius >= paddle.x &&
+      ball.x - ball.radius <= paddle.x + paddle.width
+    ) {
+      const offset =
+        (ball.x - (paddle.x + paddle.width / 2)) / (paddle.width / 2);
+      ball.y = paddle.y - ball.radius;
+      ball.vx = clamp(offset * 7, -7, 7);
+      if (Math.abs(ball.vx) < 2) {
+        ball.vx = ball.vx < 0 ? -2 : 2;
+      }
+      ball.vy = -Math.abs(ball.vy);
+    }
+
+    for (const brick of bricks) {
+      if (brick.alive && hitBrick(brick, previousX, previousY)) {
+        break;
+      }
+    }
+
+    if (ball.y - ball.radius > world.height) {
+      phase = 'lost';
+    }
+  };
+
+  const loop = (time: number) => {
+    if (!isOpen) {
+      frame = 0;
+      return;
+    }
+
+    const delta = time - previousTime;
+    previousTime = time;
+
+    if (phase === 'intro' && time - introStarted >= 620) {
+      phase = 'running';
+    } else if (phase === 'running') {
+      update(delta);
+    }
+
+    draw(time);
+    frame = window.requestAnimationFrame(loop);
+  };
+
+  const startGame = () => {
+    socialView.hidden = true;
+    game.hidden = false;
+    isOpen = true;
+    resetGame();
+    canvas.focus();
+
+    if (!frame) {
+      frame = window.requestAnimationFrame(loop);
+    }
+  };
+
+  const closeGame = () => {
+    isOpen = false;
+    phase = 'idle';
+    keys.clear();
+    game.hidden = true;
+    socialView.hidden = false;
+
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    }
+
+    trigger.focus();
+  };
+
+  const movePaddleToPointer = (event: PointerEvent) => {
+    if (!isOpen) {
+      return;
+    }
+
+    const bounds = canvas.getBoundingClientRect();
+    const pointerX = ((event.clientX - bounds.left) / bounds.width) * world.width;
+    paddle.x = clamp(pointerX - paddle.width / 2, 0, world.width - paddle.width);
+  };
+
+  const onPointerDown = (event: PointerEvent) => {
+    movePaddleToPointer(event);
+    canvas.focus();
+
+    if (phase === 'won' || phase === 'lost') {
+      resetGame();
+    }
+  };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (!isOpen) {
+      return;
+    }
+
+    if (event.code === 'Escape') {
+      event.preventDefault();
+      closeGame();
+      return;
+    }
+
+    if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD'].includes(event.code)) {
+      event.preventDefault();
+      keys.add(event.code);
+    }
+
+    if ((event.code === 'Space' || event.code === 'Enter') && (phase === 'won' || phase === 'lost')) {
+      event.preventDefault();
+      resetGame();
+    }
+  };
+
+  const onKeyUp = (event: KeyboardEvent) => {
+    keys.delete(event.code);
+  };
+
+  trigger.addEventListener('click', startGame);
+  back.addEventListener('click', closeGame);
+  canvas.addEventListener('pointermove', movePaddleToPointer);
+  canvas.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+
+  return () => {
+    isOpen = false;
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+    }
+    trigger.removeEventListener('click', startGame);
+    back.removeEventListener('click', closeGame);
+    canvas.removeEventListener('pointermove', movePaddleToPointer);
+    canvas.removeEventListener('pointerdown', onPointerDown);
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
+  };
 }
 
 function renderPostCard(post: Post): string {
@@ -717,10 +1091,13 @@ function render(): void {
   teardownMotion = () => {};
   teardownLightbox();
   teardownLightbox = () => {};
+  teardownProfileGame();
+  teardownProfileGame = () => {};
 
   if (PROFILE_ONLY_MODE) {
     app.innerHTML = renderProfileOnly();
     initPageMotion('home');
+    teardownProfileGame = initProfileBreakout();
     window.scrollTo({ top: 0 });
     return;
   }

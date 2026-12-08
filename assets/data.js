@@ -9,6 +9,11 @@ export const profile = {
             label: 'LinkedIn',
             value: 'kangsungmin',
             href: 'https://www.linkedin.com/in/kangsungmin/'
+        },
+        {
+            label: 'GitHub',
+            value: 'r4uzn',
+            href: 'https://github.com/r4uzn'
         }
     ],
     intro: '',

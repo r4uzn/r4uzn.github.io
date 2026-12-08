@@ -225,7 +225,10 @@ function renderProfileOnly(): string {
         <div id="breakout-game" class="breakout-game" hidden>
           <div class="breakout-hud" aria-live="polite">
             <strong>PROFILE BREAKOUT</strong>
-            <span id="breakout-score">00 / 80 · BALL 01</span>
+            <div class="breakout-hud-metrics">
+              <span id="breakout-time">TIME 00:00.0</span>
+              <span id="breakout-score">00 / 80 · BALL 01</span>
+            </div>
           </div>
           <canvas
             id="breakout-canvas"
@@ -233,10 +236,10 @@ function renderProfileOnly(): string {
             width="760"
             height="480"
             tabindex="0"
-            aria-label="Profile image breakout game. Use touch, left and right arrow keys, or A and D to move the paddle."
+            aria-label="Profile image breakout game. Use the mouse, touch, left and right arrow keys, or A and D to move the paddle."
           ></canvas>
           <div class="breakout-controls">
-            <span>Touch · A D · ← → · Space to retry</span>
+            <span>Mouse · Touch · A D · ← → · Space to retry</span>
             <button id="breakout-back" type="button">Back</button>
           </div>
         </div>
@@ -252,10 +255,21 @@ function initProfileBreakout(): () => void {
   const back = document.querySelector<HTMLButtonElement>('#breakout-back');
   const canvas = document.querySelector<HTMLCanvasElement>('#breakout-canvas');
   const scoreLabel = document.querySelector<HTMLElement>('#breakout-score');
+  const timeLabel = document.querySelector<HTMLElement>('#breakout-time');
   const avatar = trigger?.querySelector<HTMLImageElement>('.profile-avatar');
   const context = canvas?.getContext('2d');
 
-  if (!socialView || !game || !trigger || !back || !canvas || !scoreLabel || !avatar || !context) {
+  if (
+    !socialView ||
+    !game ||
+    !trigger ||
+    !back ||
+    !canvas ||
+    !scoreLabel ||
+    !timeLabel ||
+    !avatar ||
+    !context
+  ) {
     return () => {};
   }
 
@@ -296,6 +310,8 @@ function initProfileBreakout(): () => void {
   let frame = 0;
   let previousTime = 0;
   let introStarted = 0;
+  let runStarted = 0;
+  let elapsedMs = 0;
   let isOpen = false;
 
   const clamp = (value: number, min: number, max: number): number =>
@@ -330,6 +346,12 @@ function initProfileBreakout(): () => void {
     scoreLabel.textContent = `${String(destroyed).padStart(2, '0')} / ${totalBricks} · BALL ${String(balls.length).padStart(2, '0')}`;
   };
 
+  const updateTimer = () => {
+    const minutes = String(Math.floor(elapsedMs / 60_000)).padStart(2, '0');
+    const seconds = ((elapsedMs % 60_000) / 1000).toFixed(1).padStart(4, '0');
+    timeLabel.textContent = `TIME ${minutes}:${seconds}`;
+  };
+
   const createBricks = (): Brick[] => {
     const next: Brick[] = [];
 
@@ -357,8 +379,11 @@ function initProfileBreakout(): () => void {
     destroyed = 0;
     phase = 'intro';
     introStarted = performance.now();
+    runStarted = 0;
+    elapsedMs = 0;
     previousTime = introStarted;
     updateScore();
+    updateTimer();
   };
 
   const drawBall = (x: number, y: number, radius: number) => {
@@ -607,10 +632,14 @@ function initProfileBreakout(): () => void {
 
     if (phase === 'intro' && time - introStarted >= 620) {
       phase = 'running';
+      runStarted = time;
+      elapsedMs = 0;
     } else if (phase === 'running') {
+      elapsedMs = Math.max(0, time - runStarted);
       update(delta);
     }
 
+    updateTimer();
     draw(time);
     frame = window.requestAnimationFrame(loop);
   };
@@ -643,7 +672,7 @@ function initProfileBreakout(): () => void {
   };
 
   const movePaddleToPointer = (event: PointerEvent) => {
-    if (!isOpen || event.pointerType !== 'touch') {
+    if (!isOpen) {
       return;
     }
 
@@ -653,10 +682,6 @@ function initProfileBreakout(): () => void {
   };
 
   const onPointerDown = (event: PointerEvent) => {
-    if (event.pointerType !== 'touch') {
-      return;
-    }
-
     movePaddleToPointer(event);
     canvas.focus();
 

@@ -235,6 +235,12 @@ main.profile-only {
   letter-spacing: 0.04em;
 }
 
+.breakout-hud-metrics {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .breakout-canvas {
   display: block;
   width: 100%;
@@ -956,6 +962,10 @@ h3 {
   .breakout-hud,
   .breakout-controls {
     font-size: 0.68rem;
+  }
+
+  .breakout-hud-metrics {
+    gap: 0.55rem;
   }
 
   .breakout-controls span {

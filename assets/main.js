@@ -160,10 +160,11 @@ function renderProfileOnly() {
           <button id="profile-avatar-trigger" class="profile-avatar-link" type="button" aria-label="Play profile breakout">
             <img
               class="profile-avatar"
-              src="https://github.com/r4uzn.png?size=320"
+              src="https://avatars.githubusercontent.com/u/41263291?s=320&v=4"
               alt="r4uzn GitHub profile"
               width="160"
               height="160"
+              crossorigin="anonymous"
               fetchpriority="high"
             />
           </button>
@@ -182,7 +183,7 @@ function renderProfileOnly() {
         <div id="breakout-game" class="breakout-game" hidden>
           <div class="breakout-hud" aria-live="polite">
             <strong>PROFILE BREAKOUT</strong>
-            <span id="breakout-score">00 / 35</span>
+            <span id="breakout-score">00 / 80 · BALL 01</span>
           </div>
           <canvas
             id="breakout-canvas"
@@ -190,10 +191,10 @@ function renderProfileOnly() {
             width="760"
             height="480"
             tabindex="0"
-            aria-label="Profile image breakout game. Use the mouse, touch, or left and right arrow keys to move the paddle."
+            aria-label="Profile image breakout game. Use touch, left and right arrow keys, or A and D to move the paddle."
           ></canvas>
           <div class="breakout-controls">
-            <span>Mouse · Touch · ← → · Click to retry</span>
+            <span>Touch · A D · ← → · Space to retry</span>
             <button id="breakout-back" type="button">Back</button>
           </div>
         </div>
@@ -216,26 +217,50 @@ function initProfileBreakout() {
     const ctx = context;
     const world = { width: canvas.width, height: canvas.height };
     const paddle = { x: 0, y: world.height - 34, width: 118, height: 12, speed: 8.5 };
-    const ball = { x: 0, y: 0, radius: 15, vx: 4.7, vy: -4.7 };
     const keys = new Set();
-    const brickRows = 5;
-    const brickColumns = 7;
-    const brickGap = 8;
-    const brickMargin = 28;
-    const brickTop = 54;
-    const brickHeight = 22;
+    const brickRows = 8;
+    const brickColumns = 10;
+    const brickGap = 5;
+    const brickMargin = 22;
+    const brickTop = 48;
+    const brickHeight = 16;
+    const maxBalls = 32;
     const totalBricks = brickRows * brickColumns;
     const brickWidth = (world.width - brickMargin * 2 - brickGap * (brickColumns - 1)) / brickColumns;
+    const modifierPattern = ['+1', '-1', '+1', '+3', '+1', '-1', '×2', '+1', '-1', '+1'];
     let phase = 'idle';
     let bricks = [];
+    let balls = [];
     let destroyed = 0;
     let frame = 0;
     let previousTime = 0;
     let introStarted = 0;
     let isOpen = false;
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const createBall = (source, index = 0) => {
+        if (!source) {
+            return {
+                x: world.width / 2,
+                y: paddle.y - 15,
+                radius: 12,
+                vx: 4.7,
+                vy: -4.7
+            };
+        }
+        const speed = Math.max(5.6, Math.hypot(source.vx, source.vy));
+        const direction = index % 2 === 0 ? 1 : -1;
+        const spread = direction * (0.22 + Math.floor(index / 2) * 0.08);
+        const angle = Math.atan2(source.vy, source.vx) + spread;
+        return {
+            x: source.x,
+            y: source.y,
+            radius: source.radius,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed
+        };
+    };
     const updateScore = () => {
-        scoreLabel.textContent = `${String(destroyed).padStart(2, '0')} / ${totalBricks}`;
+        scoreLabel.textContent = `${String(destroyed).padStart(2, '0')} / ${totalBricks} · BALL ${String(balls.length).padStart(2, '0')}`;
     };
     const createBricks = () => {
         const next = [];
@@ -247,7 +272,8 @@ function initProfileBreakout() {
                     width: brickWidth,
                     height: brickHeight,
                     alive: true,
-                    row
+                    row,
+                    modifier: modifierPattern[(row * brickColumns + column + row * 3) % modifierPattern.length] ?? '+1'
                 });
             }
         }
@@ -255,10 +281,7 @@ function initProfileBreakout() {
     };
     const resetGame = () => {
         paddle.x = (world.width - paddle.width) / 2;
-        ball.x = world.width / 2;
-        ball.y = paddle.y - ball.radius - 3;
-        ball.vx = 4.7;
-        ball.vy = -4.7;
+        balls = [createBall()];
         bricks = createBricks();
         destroyed = 0;
         phase = 'intro';
@@ -299,21 +322,39 @@ function initProfileBreakout() {
             ctx.lineWidth = 1;
             ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
             ctx.strokeRect(brick.x + 0.5, brick.y + 0.5, brick.width - 1, brick.height - 1);
+            ctx.fillStyle =
+                brick.modifier === '-1'
+                    ? '#ff8b7b'
+                    : brick.modifier === '×2'
+                        ? '#c4a7e7'
+                        : brick.modifier === '+3'
+                            ? '#f2cc8f'
+                            : '#8fd8d2';
+            ctx.font = '700 10px SFMono-Regular, Consolas, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(brick.modifier, brick.x + brick.width / 2, brick.y + brick.height / 2 + 0.5);
         }
         ctx.fillStyle = '#d6d8db';
         ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
         ctx.fillStyle = '#8fd8d2';
         ctx.fillRect(paddle.x, paddle.y, paddle.width, 2);
         if (phase === 'intro') {
+            const primaryBall = balls[0];
+            if (!primaryBall) {
+                return;
+            }
             const progress = clamp((time - introStarted) / 620, 0, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
             const startY = 125;
-            const radius = 72 + (ball.radius - 72) * eased;
-            const y = startY + (ball.y - startY) * eased;
-            drawBall(ball.x, y, radius);
+            const radius = 72 + (primaryBall.radius - 72) * eased;
+            const y = startY + (primaryBall.y - startY) * eased;
+            drawBall(primaryBall.x, y, radius);
         }
         else {
-            drawBall(ball.x, ball.y, ball.radius);
+            for (const activeBall of balls) {
+                drawBall(activeBall.x, activeBall.y, activeBall.radius);
+            }
         }
         if (phase === 'won' || phase === 'lost') {
             ctx.fillStyle = 'rgba(7, 8, 9, 0.76)';
@@ -324,35 +365,68 @@ function initProfileBreakout() {
             ctx.fillText(phase === 'won' ? 'CLEAR' : 'GAME OVER', world.width / 2, world.height / 2 - 8);
             ctx.fillStyle = '#8e949b';
             ctx.font = '14px SFMono-Regular, Consolas, monospace';
-            ctx.fillText('Click to restart', world.width / 2, world.height / 2 + 24);
+            ctx.fillText('Press Space / Enter to restart', world.width / 2, world.height / 2 + 24);
         }
     };
-    const hitBrick = (brick, previousX, previousY) => {
-        const closestX = clamp(ball.x, brick.x, brick.x + brick.width);
-        const closestY = clamp(ball.y, brick.y, brick.y + brick.height);
-        const deltaX = ball.x - closestX;
-        const deltaY = ball.y - closestY;
-        if (deltaX * deltaX + deltaY * deltaY > ball.radius * ball.radius) {
+    const hitBrick = (activeBall, brick, previousX, previousY, effects) => {
+        const closestX = clamp(activeBall.x, brick.x, brick.x + brick.width);
+        const closestY = clamp(activeBall.y, brick.y, brick.y + brick.height);
+        const deltaX = activeBall.x - closestX;
+        const deltaY = activeBall.y - closestY;
+        if (deltaX * deltaX + deltaY * deltaY > activeBall.radius * activeBall.radius) {
             return false;
         }
         brick.alive = false;
         destroyed += 1;
-        updateScore();
-        if (previousX + ball.radius <= brick.x ||
-            previousX - ball.radius >= brick.x + brick.width) {
-            ball.vx *= -1;
+        effects.push({ modifier: brick.modifier, source: activeBall });
+        if (previousX + activeBall.radius <= brick.x ||
+            previousX - activeBall.radius >= brick.x + brick.width) {
+            activeBall.vx *= -1;
         }
-        else if (previousY + ball.radius <= brick.y ||
-            previousY - ball.radius >= brick.y + brick.height) {
-            ball.vy *= -1;
+        else if (previousY + activeBall.radius <= brick.y ||
+            previousY - activeBall.radius >= brick.y + brick.height) {
+            activeBall.vy *= -1;
         }
         else {
-            ball.vy *= -1;
+            activeBall.vy *= -1;
         }
         if (destroyed === totalBricks) {
             phase = 'won';
         }
         return true;
+    };
+    const addBalls = (count, source) => {
+        const available = Math.max(0, maxBalls - balls.length);
+        const amount = Math.min(count, available);
+        for (let index = 0; index < amount; index += 1) {
+            balls.push(createBall(source, index));
+        }
+    };
+    const applyModifier = (modifier, source) => {
+        if (modifier === '+1') {
+            addBalls(1, source);
+        }
+        else if (modifier === '+3') {
+            addBalls(3, source);
+        }
+        else if (modifier === '×2') {
+            const originals = [...balls];
+            const available = Math.max(0, maxBalls - balls.length);
+            const amount = Math.min(originals.length, available);
+            for (let index = 0; index < amount; index += 1) {
+                const original = originals[index];
+                if (original) {
+                    balls.push(createBall(original, index));
+                }
+            }
+        }
+        else if (balls.length > 1) {
+            let removableIndex = balls.length - 1;
+            if (balls[removableIndex] === source) {
+                removableIndex -= 1;
+            }
+            balls.splice(Math.max(0, removableIndex), 1);
+        }
     };
     const update = (delta) => {
         const scale = clamp(delta / 16.667, 0.45, 1.8);
@@ -363,43 +437,55 @@ function initProfileBreakout() {
             paddle.x += paddle.speed * scale;
         }
         paddle.x = clamp(paddle.x, 0, world.width - paddle.width);
-        const previousX = ball.x;
-        const previousY = ball.y;
-        ball.x += ball.vx * scale;
-        ball.y += ball.vy * scale;
-        if (ball.x - ball.radius <= 0) {
-            ball.x = ball.radius;
-            ball.vx = Math.abs(ball.vx);
-        }
-        else if (ball.x + ball.radius >= world.width) {
-            ball.x = world.width - ball.radius;
-            ball.vx = -Math.abs(ball.vx);
-        }
-        if (ball.y - ball.radius <= 0) {
-            ball.y = ball.radius;
-            ball.vy = Math.abs(ball.vy);
-        }
-        if (ball.vy > 0 &&
-            ball.y + ball.radius >= paddle.y &&
-            previousY + ball.radius <= paddle.y + paddle.height &&
-            ball.x + ball.radius >= paddle.x &&
-            ball.x - ball.radius <= paddle.x + paddle.width) {
-            const offset = (ball.x - (paddle.x + paddle.width / 2)) / (paddle.width / 2);
-            ball.y = paddle.y - ball.radius;
-            ball.vx = clamp(offset * 7, -7, 7);
-            if (Math.abs(ball.vx) < 2) {
-                ball.vx = ball.vx < 0 ? -2 : 2;
+        const effects = [];
+        const survivingBalls = [];
+        for (const activeBall of balls) {
+            const previousX = activeBall.x;
+            const previousY = activeBall.y;
+            activeBall.x += activeBall.vx * scale;
+            activeBall.y += activeBall.vy * scale;
+            if (activeBall.x - activeBall.radius <= 0) {
+                activeBall.x = activeBall.radius;
+                activeBall.vx = Math.abs(activeBall.vx);
             }
-            ball.vy = -Math.abs(ball.vy);
-        }
-        for (const brick of bricks) {
-            if (brick.alive && hitBrick(brick, previousX, previousY)) {
-                break;
+            else if (activeBall.x + activeBall.radius >= world.width) {
+                activeBall.x = world.width - activeBall.radius;
+                activeBall.vx = -Math.abs(activeBall.vx);
+            }
+            if (activeBall.y - activeBall.radius <= 0) {
+                activeBall.y = activeBall.radius;
+                activeBall.vy = Math.abs(activeBall.vy);
+            }
+            if (activeBall.vy > 0 &&
+                activeBall.y + activeBall.radius >= paddle.y &&
+                previousY + activeBall.radius <= paddle.y + paddle.height &&
+                activeBall.x + activeBall.radius >= paddle.x &&
+                activeBall.x - activeBall.radius <= paddle.x + paddle.width) {
+                const offset = (activeBall.x - (paddle.x + paddle.width / 2)) / (paddle.width / 2);
+                activeBall.y = paddle.y - activeBall.radius;
+                activeBall.vx = clamp(offset * 7, -7, 7);
+                if (Math.abs(activeBall.vx) < 2) {
+                    activeBall.vx = activeBall.vx < 0 ? -2 : 2;
+                }
+                activeBall.vy = -Math.abs(activeBall.vy);
+            }
+            for (const brick of bricks) {
+                if (brick.alive && hitBrick(activeBall, brick, previousX, previousY, effects)) {
+                    break;
+                }
+            }
+            if (activeBall.y - activeBall.radius <= world.height) {
+                survivingBalls.push(activeBall);
             }
         }
-        if (ball.y - ball.radius > world.height) {
+        balls = survivingBalls;
+        for (const effect of effects) {
+            applyModifier(effect.modifier, effect.source);
+        }
+        if (!balls.length && phase === 'running') {
             phase = 'lost';
         }
+        updateScore();
     };
     const loop = (time) => {
         if (!isOpen) {
@@ -440,7 +526,7 @@ function initProfileBreakout() {
         trigger.focus();
     };
     const movePaddleToPointer = (event) => {
-        if (!isOpen) {
+        if (!isOpen || event.pointerType !== 'touch') {
             return;
         }
         const bounds = canvas.getBoundingClientRect();
@@ -448,6 +534,9 @@ function initProfileBreakout() {
         paddle.x = clamp(pointerX - paddle.width / 2, 0, world.width - paddle.width);
     };
     const onPointerDown = (event) => {
+        if (event.pointerType !== 'touch') {
+            return;
+        }
         movePaddleToPointer(event);
         canvas.focus();
         if (phase === 'won' || phase === 'lost') {

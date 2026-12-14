@@ -133,38 +133,19 @@ main.profile-only {
 }
 
 .profile-only .headline-socials {
+  display: flex;
   align-items: center;
   flex-direction: column;
   gap: 0.8rem;
   width: auto;
+  max-width: calc(100vw - 2rem);
   margin-top: 0;
 }
 
 .profile-social-view {
-  position: relative;
-  isolation: isolate;
   display: flex;
   align-items: center;
   flex-direction: column;
-}
-
-.profile-social-view::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: min(28rem, 92vw);
-  height: calc(100% + 5rem);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(143, 216, 210, 0.07) 0%,
-    rgba(143, 216, 210, 0.025) 44%,
-    transparent 72%
-  );
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 
 .profile-social-view[hidden],
@@ -203,7 +184,6 @@ main.profile-only {
 }
 
 .profile-only .headline-social-link {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -211,35 +191,12 @@ main.profile-only {
   width: 17rem;
   max-width: 100%;
   min-height: auto;
-  padding: 0.45rem 0 0.65rem;
+  padding: 0.2rem 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   font-size: 1.0625rem;
   text-align: center;
-}
-
-.profile-only .headline-social-link::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(143, 216, 210, 0.12) 18%,
-    rgba(143, 216, 210, 0.28) 50%,
-    rgba(143, 216, 210, 0.12) 82%,
-    transparent
-  );
-  opacity: 0.72;
-  transform: translateX(-50%) scaleX(0.78);
-  transform-origin: center;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
 }
 
 .profile-only .headline-social-link:hover,
@@ -250,18 +207,13 @@ main.profile-only {
   transform: translateY(-1px);
 }
 
-.profile-only .headline-social-link:hover::after,
-.profile-only .headline-social-link:focus-visible::after {
-  opacity: 1;
-  transform: translateX(-50%) scaleX(1);
-}
-
 .profile-only .headline-social-link span {
   font-size: 0.875rem;
 }
 
 .profile-only .headline-social-link strong {
   font-size: 1.0625rem;
+  text-align: left;
 }
 
 .breakout-game {
@@ -980,6 +932,7 @@ h3 {
 
   .profile-only .headline-socials {
     gap: 0.7rem;
+    width: auto;
     margin-top: 0;
   }
 
@@ -994,7 +947,7 @@ h3 {
 
   .profile-only .headline-social-link {
     width: 15.5rem;
-    padding: 0.38rem 0 0.55rem;
+    padding: 0.18rem 0;
   }
 
   .profile-only .headline-social-link span {

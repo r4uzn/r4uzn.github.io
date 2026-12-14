@@ -183,7 +183,7 @@ main.profile-only {
 
 .profile-only .headline-social-link {
   display: grid;
-  grid-template-columns: 5.25rem 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem;
   width: 17rem;
   max-width: 100%;
@@ -206,10 +206,12 @@ main.profile-only {
 
 .profile-only .headline-social-link span {
   font-size: 0.875rem;
+  text-align: right;
 }
 
 .profile-only .headline-social-link strong {
   font-size: 1.0625rem;
+  text-align: left;
 }
 
 .breakout-game {
@@ -941,7 +943,7 @@ h3 {
   }
 
   .profile-only .headline-social-link {
-    grid-template-columns: 4.75rem 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     width: 15.5rem;
     padding: 0.18rem 0;
   }

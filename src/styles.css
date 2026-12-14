@@ -133,10 +133,11 @@ main.profile-only {
 }
 
 .profile-only .headline-socials {
+  display: grid;
+  grid-template-columns: 1fr;
   align-items: center;
-  flex-direction: column;
-  gap: 0.8rem;
-  width: auto;
+  gap: 0.62rem;
+  width: min(12rem, calc(100vw - 2rem));
   margin-top: 0;
 }
 
@@ -182,18 +183,19 @@ main.profile-only {
 }
 
 .profile-only .headline-social-link {
-  display: grid;
-  grid-template-columns: 5.25rem 1fr;
-  gap: 1rem;
-  width: 17rem;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 100%;
   max-width: 100%;
   min-height: auto;
-  padding: 0.2rem 0;
+  padding: 0.28rem 0.25rem;
   border: 0;
   border-radius: 0;
   background: transparent;
-  font-size: 1.0625rem;
-  text-align: left;
+  text-align: center;
 }
 
 .profile-only .headline-social-link:hover,
@@ -201,7 +203,7 @@ main.profile-only {
   border-color: transparent;
   background: transparent;
   color: var(--accent);
-  transform: translateX(0.2rem);
+  transform: translateY(-2px);
 }
 
 .profile-only .headline-social-link span {
@@ -210,6 +212,7 @@ main.profile-only {
 
 .profile-only .headline-social-link strong {
   font-size: 1.0625rem;
+  font-weight: 600;
 }
 
 .breakout-game {
@@ -927,7 +930,7 @@ h3 {
   }
 
   .profile-only .headline-socials {
-    gap: 0.7rem;
+    width: min(11rem, calc(100vw - 1.5rem));
     margin-top: 0;
   }
 
@@ -941,9 +944,8 @@ h3 {
   }
 
   .profile-only .headline-social-link {
-    grid-template-columns: 4.75rem 1fr;
-    width: 15.5rem;
-    padding: 0.18rem 0;
+    width: 100%;
+    padding: 0.24rem 0.1rem;
   }
 
   .profile-only .headline-social-link span {
